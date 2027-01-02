@@ -24,7 +24,7 @@
     setMeta('theme-color','#1F7A4D');setMeta('viewport','width=device-width, initial-scale=1.0');
     setMeta('og:title',meta.title,'property');setMeta('og:description',meta.description,'property');setMeta('og:type',meta.type,'property');setMeta('og:url',url,'property');setMeta('og:image',img,'property');setMeta('og:site_name','Depleted Gems RWA','property');
     setMeta('twitter:card','summary_large_image');setMeta('twitter:title',meta.title);setMeta('twitter:description',meta.description);setMeta('twitter:image',img);
-    setLink('canonical',url);setLink('manifest',`${DOMAIN}/site.webmanifest`);setLink('icon',`${DOMAIN}/favicon_64.png`);
+    setLink('canonical',url);setLink('manifest',`${DOMAIN}/site.webmanifest`);setLink('icon',`${DOMAIN}/alex_favicon_64.png`);
     injectJsonLd({'@context':'https://schema.org','@type':'Organization',name:'Depleted Gems RWA',url:DOMAIN,email:'blackrocktokens@gmail.com',logo:`${DOMAIN}/alex_logo_512.png`});
     injectJsonLd({'@context':'https://schema.org','@type':'WebSite',name:'Depleted Gems RWA',url:DOMAIN});
     injectJsonLd({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Terminal',item:`${DOMAIN}/`},{'@type':'ListItem',position:2,name:meta.title,item:url}]});
