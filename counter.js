@@ -1,4 +1,4 @@
-/* counters.js — cross-page counters for $ALEX / Depleted Gems RWA */
+/* counters.js — cross-page counters for $ALEX */
 (function () {
   const START_KEY = 'dgr_counters_start_alex';
   const now = Date.now();
@@ -34,19 +34,11 @@
     const style = document.createElement('style');
     style.id = 'dgr-counters-style';
     style.textContent = `
-      #dgr-counters{
-        display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;
-        max-width:1200px;margin:0 auto;padding:14px 16px;
-        border-top:1px solid var(--line,rgba(31,122,77,.35));
-        border-bottom:1px solid var(--line,rgba(31,122,77,.35));
-        background:var(--panel,#101712);
-        font-family:'Inter',system-ui,sans-serif;
-        position:relative;z-index:5;
-      }
-      #dgr-counters .dgr-counter{text-align:center;padding:8px 6px;border:1px solid var(--line,rgba(31,122,77,.25));border-radius:10px;background:rgba(255,255,255,.02)}
-      #dgr-counters .dgr-counter .val{font-size:22px;font-weight:800;color:var(--gold,#D4AF37);font-variant-numeric:tabular-nums;letter-spacing:.3px}
-      #dgr-counters .dgr-counter .lbl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted,#8A9A93);margin-top:4px}
-      @media(max-width:600px){#dgr-counters{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}#dgr-counters .dgr-counter .val{font-size:17px}}
+      #dgr-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:1200px;margin:0 auto;padding:14px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);position:relative;z-index:50}
+      #dgr-counters .dgr-counter{text-align:center;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+      #dgr-counters .dgr-counter .val{font-size:22px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+      #dgr-counters .dgr-counter .lbl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:4px}
+      @media(max-width:600px){#dgr-counters{grid-template-columns:repeat(2,1fr);padding:10px}#dgr-counters .dgr-counter .val{font-size:17px}}
     `;
     document.head.appendChild(style);
   }
@@ -55,26 +47,14 @@
     if (document.getElementById('dgr-counters')) return;
     const wrap = document.createElement('section');
     wrap.id = 'dgr-counters';
-    wrap.innerHTML = COUNTERS.map(c=>`
-      <div class="dgr-counter">
-        <div class="val" data-counter="${c.id}">0</div>
-        <div class="lbl">${c.label}</div>
-      </div>`).join('');
-    const host = document.body;
-    if (!host) { setTimeout(injectMarkup, 200); return; }
-    host.insertBefore(wrap, host.firstChild.nextSibling);
+    wrap.innerHTML = COUNTERS.map(c=>`<div class="dgr-counter"><div class="val" data-counter="${c.id}">0</div><div class="lbl">${c.label}</div></div>`).join('');
+    const header = document.querySelector('.dgr-header');
+    if (header && header.parentNode) header.parentNode.insertBefore(wrap, header.nextSibling);
+    else document.body.insertBefore(wrap, document.body.firstChild);
   }
 
-  function boot(){
-    injectStyles();
-    injectMarkup();
-    render();
-    setInterval(render, 100);
-  }
+  function boot(){ injectStyles(); injectMarkup(); render(); setInterval(render, 100); }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
