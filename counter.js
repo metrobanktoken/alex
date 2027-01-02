@@ -9,134 +9,63 @@
   }
 
   const COUNTERS = [
-    {
-      id: 'guests',
-      label: 'Guests',
-      value: (e) => Math.floor(e / 500)
-    },
-    {
-      id: 'partners',
-      label: 'New Partners',
-      value: (e) => Math.floor(e / 60000)
-    },
-    {
-      id: 'b2b',
-      label: '€ALEX B2B TRADE',
-      value: (e) => (e / 500) * 9.87654,
-      format: (v) =>
-        '€' +
-        v.toLocaleString('en-US', {
-          minimumFractionDigits: 5,
-          maximumFractionDigits: 5
-        })
-    },
-    {
-      id: 'aviation',
-      label: 'Aviation Takeoffs',
-      value: (e) => (e / 1000) * 1.2,
-      format: (v) =>
-        v.toLocaleString('en-US', {
-          minimumFractionDigits: 1,
-          maximumFractionDigits: 1
-        })
-    },
-    {
-      id: 'diamonds',
-      label: 'Diamond Sales',
-      value: (e) => (e / 1000) * 3.1,
-      format: (v) =>
-        v.toLocaleString('en-US', {
-          minimumFractionDigits: 1,
-          maximumFractionDigits: 1
-        }) + ' ct'
-    },
-    {
-      id: 'renewable',
-      label: 'Renewable Generation',
-      value: (e) => (e / 1000) * 1.23,
-      format: (v) =>
-        v.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        }) + ' billion kW'
-    }
+    { id:'guests', label:'Guests', value:e=>Math.floor(e/500) },
+    { id:'partners', label:'New Partners', value:e=>Math.floor(e/60000) },
+    { id:'b2b', label:'€ALEX B2B TRADE', value:e=>(e/500)*9.87654, format:v=>'€'+v.toLocaleString('en-US',{minimumFractionDigits:5,maximumFractionDigits:5}) },
+    { id:'aviation', label:'Aviation Takeoffs', value:e=>(e/1000)*1.2, format:v=>v.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}) },
+    { id:'diamonds', label:'Diamond Sales', value:e=>(e/1000)*3.1, format:v=>v.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' ct' },
+    { id:'renewable', label:'Renewable Generation', value:e=>(e/1000)*1.23, format:v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' billion kW' }
   ];
 
-  function render() {
+  function render(){
     const elapsed = Date.now() - start;
     const wrap = document.getElementById('dgr-counters');
     if (!wrap) return;
-
-    COUNTERS.forEach((c) => {
-      const el = wrap.querySelector('[data-counter="' + c.id + '"]');
+    COUNTERS.forEach(c=>{
+      const el = wrap.querySelector('[data-counter="'+c.id+'"]');
       if (!el) return;
       const raw = c.value(elapsed);
       el.textContent = c.format ? c.format(raw) : Math.floor(raw).toLocaleString('en-US');
     });
   }
 
-  function injectStyles() {
+  function injectStyles(){
     if (document.getElementById('dgr-counters-style')) return;
     const style = document.createElement('style');
     style.id = 'dgr-counters-style';
     style.textContent = `
       #dgr-counters{
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-        gap:10px;
-        max-width:1200px;
-        margin:0 auto;
-        padding:14px 16px;
+        display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;
+        max-width:1200px;margin:0 auto;padding:14px 16px;
         border-top:1px solid var(--line,rgba(31,122,77,.35));
         border-bottom:1px solid var(--line,rgba(31,122,77,.35));
         background:var(--panel,#101712);
         font-family:'Inter',system-ui,sans-serif;
+        position:relative;z-index:5;
       }
-      #dgr-counters .dgr-counter{
-        text-align:center;
-        padding:8px 6px;
-        border:1px solid var(--line,rgba(31,122,77,.25));
-        border-radius:10px;
-        background:rgba(255,255,255,.02);
-      }
-      #dgr-counters .dgr-counter .val{
-        font-size:22px;
-        font-weight:800;
-        color:var(--gold,#D4AF37);
-        font-variant-numeric:tabular-nums;
-        letter-spacing:.3px;
-      }
-      #dgr-counters .dgr-counter .lbl{
-        font-size:11px;
-        text-transform:uppercase;
-        letter-spacing:1px;
-        color:var(--muted,#8A9A93);
-        margin-top:4px;
-      }
-      @media(max-width:600px){
-        #dgr-counters{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}
-        #dgr-counters .dgr-counter .val{font-size:17px}
-      }
+      #dgr-counters .dgr-counter{text-align:center;padding:8px 6px;border:1px solid var(--line,rgba(31,122,77,.25));border-radius:10px;background:rgba(255,255,255,.02)}
+      #dgr-counters .dgr-counter .val{font-size:22px;font-weight:800;color:var(--gold,#D4AF37);font-variant-numeric:tabular-nums;letter-spacing:.3px}
+      #dgr-counters .dgr-counter .lbl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted,#8A9A93);margin-top:4px}
+      @media(max-width:600px){#dgr-counters{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}#dgr-counters .dgr-counter .val{font-size:17px}}
     `;
     document.head.appendChild(style);
   }
 
-  function injectMarkup() {
+  function injectMarkup(){
     if (document.getElementById('dgr-counters')) return;
     const wrap = document.createElement('section');
     wrap.id = 'dgr-counters';
-    wrap.innerHTML = COUNTERS.map((c) => `
+    wrap.innerHTML = COUNTERS.map(c=>`
       <div class="dgr-counter">
         <div class="val" data-counter="${c.id}">0</div>
         <div class="lbl">${c.label}</div>
-      </div>
-    `).join('');
-
+      </div>`).join('');
     const host = document.body;
-    if (host) host.insertBefore(wrap, host.firstChild.nextSibling);
+    if (!host) { setTimeout(injectMarkup, 200); return; }
+    host.insertBefore(wrap, host.firstChild.nextSibling);
   }
 
-  function boot() {
+  function boot(){
     injectStyles();
     injectMarkup();
     render();
