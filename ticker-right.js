@@ -1,4 +1,4 @@
-/* ticker-right.js — vertical market ticker on right edge */
+/* ticker-right.js — vertical market ticker on right edge (desktop + mobile) */
 (function () {
   const ITEMS = [
     { label:'GOLD', value:'$2,384.20', delta:'+0.42%', cls:'up' },
@@ -22,7 +22,7 @@
       wrap.id = 'dgr-right-ticker';
       document.body.appendChild(wrap);
     }
-    const html = ITEMS.map(i=>`<div class="rt-item"><b>${i.label}</b> ${i.value} <em class="${i.cls}">${i.delta}</em></div>`).join('');
+    const html = ITEMS.map(i=>`<div class="rt-item"><b>${i.label}</b><span>${i.value}</span><em class="${i.cls}">${i.delta}</em></div>`).join('');
     const track = document.createElement('div');
     track.className = 'rt-track';
     track.innerHTML = html + html;
