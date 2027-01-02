@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Energy Marketplace — Depleted Gems RWA</title>
+<meta name="description" content="Equipment, technologies and global green energy bank: solar, wind, hydro, geothermal, green hydrogen, BESS.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://metrobanktoken.github.io/alex/energy.html">
+<meta property="og:title" content="Green Energy Marketplace — Depleted Gems RWA">
+<meta property="og:description" content="Equipment, technologies and global green energy bank.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://metrobanktoken.github.io/alex/energy.html">
+<meta property="og:image" content="https://metrobanktoken.github.io/alex/energy_og_1200x630.png">
+<meta property="og:site_name" content="Depleted Gems RWA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Green Energy Marketplace — Depleted Gems RWA">
+<meta name="twitter:description" content="Equipment, technologies and global green energy bank.">
+<meta name="twitter:image" content="https://metrobanktoken.github.io/alex/energy_og_1200x630.png">
+<link rel="icon" href="alex_favicon_64.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script src="seo.js" defer></script>
+</head>
+<body>
+<header class="dgr-header">
+  <div class="dgr-logo">🌿 <span>GREEN ENERGY</span></div>
+  <nav class="dgr-nav">
+    <a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="token-alex.html">$ALEX</a><a href="energy.html" class="active">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html">AI</a><a href="invest.html">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a>
+  </nav>
+  <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
+</header>
+
+<div class="contract-bar">
+  <b>$ALEX Contract (Solana):</b> <code>GQeQwtocmNJApS5txvZffBoGHJRuLEDtH214crT6nS8X</code>
+  <a class="btn" href="buy.html">Buy $ALEX first →</a>
+</div>
+
+<div class="ticker-wrap"><div class="ticker"></div></div>
+
+<header class="hero hero-bg" style="background-image:url('energy_bg_1920x1080.png')">
+  <h1>GREEN <span>ENERGY</span></h1>
+  <p class="tag">Equipment, technology descriptions and global green energy bank.</p>
+</header>
+
+<div class="dgr-main">
+  <img src="energy_banner_1920x1080.png" alt="Energy banner" class="page-banner">
+  <section class="section"><h2>Equipment</h2><div class="grid" id="eq"></div></section>
+  <section class="section"><h2>Global Green Energy Bank</h2><div class="grid" id="banks"></div></section>
+  <section class="section"><h2>Technologies</h2><div class="grid" id="tech"></div></section>
+  <section class="section media-block"><img src="energy_equipment_1080x1080.png" alt="Equipment" class="og-preview"></section>
+</div>
+
+<div id="dgr-bottom-ticker"></div>
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+$ALEX Mint: <code>GQeQwtocmNJApS5txvZffBoGHJRuLEDtH214crT6nS8X</code></footer>
+
+<script src="theme.js"></script>
+<script src="counters.js"></script>
+<script src="ticker.js"></script>
+<script src="ticker-bottom.js"></script>
+<script src="data-energy.js"></script>
+<script src="ai-agent.js"></script>
+<script>
+(function(){
+  const d=window.DGR_ENERGY;if(!d)return;
+  document.getElementById('eq').innerHTML=d.equipment.map(e=>`<div class="card"><div class="label">${e.company}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $ALEX first →</a><a class="btn" href="${e.url}" target="_blank">Pay / Settle →</a></div></div>`).join('');
+  document.getElementById('banks').innerHTML=d.banks.map(e=>`<div class="card"><div class="label">${e.country}</div><div class="value">${e.name}</div><div class="sub">${e.capacity}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $ALEX first →</a></div></div>`).join('');
+  document.getElementById('tech').innerHTML=d.technologies.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="desc">${e.desc}</div></div>`).join('');
+})();
+</script>
+</body>
+</html>
