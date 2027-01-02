@@ -1,0 +1,13 @@
+{
+  "name": "Alexandrite Ural ($ALEX) — Depleted Gems RWA",
+  "short_name": "$ALEX",
+  "description": "$ALEX fixed-supply RWA token backed by certified alexandrite from the depleted Ural Mountains.",
+  "start_url": "/alex/",
+  "display": "standalone",
+  "background_color": "#0A0F0C",
+  "theme_color": "#1F7A4D",
+  "icons": [
+    { "src": "alex_favicon_64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "alex_favicon_256.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}
