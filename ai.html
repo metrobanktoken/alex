@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Marketplace — Depleted Gems RWA</title>
+<meta name="description" content="AI programs, humanoid and industrial robots, AI stocks, bonds and generative art.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://metrobanktoken.github.io/alex/ai.html">
+<meta property="og:title" content="AI Marketplace — Depleted Gems RWA">
+<meta property="og:description" content="AI programs, robots, stocks, bonds, art.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://metrobanktoken.github.io/alex/ai.html">
+<meta property="og:image" content="https://metrobanktoken.github.io/alex/ai_og_1200x630.png">
+<meta property="og:site_name" content="Depleted Gems RWA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Marketplace — Depleted Gems RWA">
+<meta name="twitter:description" content="AI programs, robots, stocks, bonds, art.">
+<meta name="twitter:image" content="https://metrobanktoken.github.io/alex/ai_og_1200x630.png">
+<link rel="icon" href="alex_favicon_64.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script src="seo.js" defer></script>
+</head>
+<body>
+<header class="dgr-header">
+  <div class="dgr-logo">🤖 <span>AI MARKETPLACE</span></div>
+  <nav class="dgr-nav">
+    <a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="token-alex.html">$ALEX</a><a href="energy.html">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html">Gems</a><a href="ai.html" class="active">AI</a><a href="invest.html">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a>
+  </nav>
+  <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
+</header>
+
+<div class="contract-bar">
+  <b>$ALEX Contract (Solana):</b> <code>GQeQwtocmNJApS5txvZffBoGHJRuLEDtH214crT6nS8X</code>
+  <a class="btn" href="buy.html">Buy $ALEX first →</a>
+</div>
+
+<div class="ticker-wrap"><div class="ticker"></div></div>
+
+<header class="hero hero-bg" style="background-image:url('ai_bg_1920x1080.png')">
+  <h1>AI <span>MARKETPLACE</span></h1>
+  <p class="tag">Programs, robots, stocks, bonds, art.</p>
+</header>
+
+<div class="dgr-main">
+  <img src="ai_banner_1920x1080.png" alt="AI banner" class="page-banner">
+  <section class="section">
+    <h2>AI Programs</h2><div class="grid" id="programs"></div>
+    <h2 style="margin-top:24px">Robots</h2><div class="grid" id="robots"></div>
+    <h2 style="margin-top:24px">AI Stocks</h2><div class="grid" id="stocks"></div>
+    <h2 style="margin-top:24px">AI Bonds</h2><div class="grid" id="bonds"></div>
+    <h2 style="margin-top:24px">AI Art</h2><div class="grid" id="art"></div>
+  </section>
+</div>
+
+<div id="dgr-bottom-ticker"></div>
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+$ALEX Mint: <code>GQeQwtocmNJApS5txvZffBoGHJRuLEDtH214crT6nS8X</code></footer>
+
+<script src="theme.js"></script>
+<script src="counters.js"></script>
+<script src="ticker.js"></script>
+<script src="ticker-bottom.js"></script>
+<script src="data-ai.js"></script>
+<script src="ai-agent.js"></script>
+<script>
+(function(){
+  const d=window.DGR_AI;if(!d)return;
+  const map=(id,arr)=>document.getElementById(id).innerHTML=arr.map(e=>`<div class="card"><div class="label">${e.ticker||e.type||''}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $ALEX first →</a><a class="btn" href="${e.url}" target="_blank">Pay / Settle →</a></div></div>`).join('');
+  map('programs',d.programs);map('robots',d.robots);map('stocks',d.stocks);map('bonds',d.bonds);map('art',d.art);
+})();
+</script>
+</body>
+</html>
