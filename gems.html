@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rare Gems Marketplace — Depleted Gems RWA</title>
+<meta name="description" content="Certified rare gemstones, graders (GIA, Gübelin, SSEF), secure storage (Malca-Amit, Brink's), auctions (Sotheby's, Christie's, Bonhams).">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://metrobanktoken.github.io/alex/gems.html">
+<meta property="og:title" content="Rare Gems Marketplace — Depleted Gems RWA">
+<meta property="og:description" content="Certified rare gemstones, graders, storage, logistics and auctions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://metrobanktoken.github.io/alex/gems.html">
+<meta property="og:image" content="https://metrobanktoken.github.io/alex/gems_og_1200x630.png">
+<meta property="og:site_name" content="Depleted Gems RWA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rare Gems Marketplace — Depleted Gems RWA">
+<meta name="twitter:description" content="Certified rare gemstones, graders, storage, logistics and auctions.">
+<meta name="twitter:image" content="https://metrobanktoken.github.io/alex/gems_og_1200x630.png">
+<link rel="icon" href="alex_favicon_64.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script src="seo.js" defer></script>
+</head>
+<body>
+<header class="dgr-header">
+  <div class="dgr-logo">💎 <span>GEMS MARKETPLACE</span></div>
+  <nav class="dgr-nav">
+    <a href="index.html">Terminal</a><a href="tokens.html">Tokens</a><a href="token-alex.html">$ALEX</a><a href="energy.html">Energy</a><a href="carbon.html">Carbon</a><a href="gems.html" class="active">Gems</a><a href="ai.html">AI</a><a href="invest.html">Invest</a><a href="buy.html">Buy</a><a href="whitepaper.html">Whitepaper</a>
+  </nav>
+  <div class="dgr-actions"><button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button></div>
+</header>
+
+<div class="contract-bar">
+  <b>$ALEX Contract (Solana):</b> <code>GQeQwtocmNJApS5txvZffBoGHJRuLEDtH214crT6nS8X</code>
+  <a class="btn" href="buy.html">Buy $ALEX first →</a>
+</div>
+
+<div class="ticker-wrap"><div class="ticker"></div></div>
+
+<header class="hero hero-bg" style="background-image:url('gems_bg_1920x1080.png')">
+  <h1>RARE <span>GEMS</span></h1>
+  <p class="tag">Certified rare gemstones, graders, secure storage, logistics and auctions.</p>
+</header>
+
+<div class="dgr-main">
+  <img src="gems_banner_1920x1080.png" alt="Gems banner" class="page-banner">
+  <section class="section"><h2>Companies</h2><div class="grid" id="companies"></div></section>
+  <section class="section"><h2>Rare Stones</h2><div class="grid" id="stones"></div></section>
+</div>
+
+<div id="dgr-bottom-ticker"></div>
+<footer>Depleted Gems RWA · <a href="mailto:blackrocktokens@gmail.com">blackrocktokens@gmail.com</a><br>
+$ALEX Mint: <code>GQeQwtocmNJApS5txvZffBoGHJRuLEDtH214crT6nS8X</code></footer>
+
+<script src="theme.js"></script>
+<script src="counters.js"></script>
+<script src="ticker.js"></script>
+<script src="ticker-bottom.js"></script>
+<script src="data-gems.js"></script>
+<script src="ai-agent.js"></script>
+<script>
+(function(){
+  const d=window.DGR_GEMS;if(!d)return;
+  document.getElementById('companies').innerHTML=d.companies.map(e=>`<div class="card"><div class="label">${e.role}</div><div class="value">${e.name}</div><div class="sub"><a href="${e.url}" target="_blank">${e.url}</a></div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $ALEX first →</a><a class="btn" href="${e.url}" target="_blank">Pay / Settle →</a></div></div>`).join('');
+  document.getElementById('stones').innerHTML=d.stones.map(e=>`<div class="card"><div class="value">${e.name}</div><div class="sub">${e.origin} · ${e.status}</div><div class="actions"><a class="btn btn-solid" href="buy.html">Buy $ALEX first →</a></div></div>`).join('');
+})();
+</script>
+</body>
+</html>
