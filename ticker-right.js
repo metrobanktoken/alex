@@ -1,4 +1,4 @@
-/* ticker-right.js — vertical market ticker on the right edge */
+/* ticker-right.js — vertical market ticker on right edge */
 (function () {
   const ITEMS = [
     { label:'GOLD', value:'$2,384.20', delta:'+0.42%', cls:'up' },
@@ -15,16 +15,14 @@
     { label:'TSLA', value:'$248.90', delta:'-0.74%', cls:'down' }
   ];
 
-  function build() {
+  function build(){
     let wrap = document.getElementById('dgr-right-ticker');
     if (!wrap) {
       wrap = document.createElement('div');
       wrap.id = 'dgr-right-ticker';
       document.body.appendChild(wrap);
     }
-    const html = ITEMS.map(i => `
-      <div class="rt-item"><b>${i.label}</b> ${i.value} <em class="${i.cls}">${i.delta}</em></div>
-    `).join('');
+    const html = ITEMS.map(i=>`<div class="rt-item"><b>${i.label}</b> ${i.value} <em class="${i.cls}">${i.delta}</em></div>`).join('');
     const track = document.createElement('div');
     track.className = 'rt-track';
     track.innerHTML = html + html;
@@ -32,9 +30,6 @@
     wrap.appendChild(track);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', build);
-  } else {
-    build();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
 })();
