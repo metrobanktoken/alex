@@ -45,7 +45,7 @@ html[data-theme="light"] .ticker-wrap{background:linear-gradient(90deg,#E3EFE6,#
 .ticker span{margin:0 26px}
 @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-#dgr-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:1200px;margin:0 auto;padding:14px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+#dgr-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:1200px;margin:0 auto;padding:14px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);position:relative;z-index:5}
 #dgr-counters .dgr-counter{text-align:center;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
 #dgr-counters .dgr-counter .val{font-size:22px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
 #dgr-counters .dgr-counter .lbl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:4px}
@@ -106,19 +106,30 @@ html[data-theme="light"] #dgr-bottom-ticker{background:linear-gradient(90deg,#E8
 #dgr-bottom-ticker .bt-item em.flat{color:var(--muted)}
 @keyframes bticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-/* AI AGENT WIDGET */
-#ai-agent-btn{position:fixed;bottom:22px;left:22px;z-index:1000;background:var(--green);color:#fff;border:none;border-radius:50%;width:54px;height:54px;font-size:20px;cursor:pointer;box-shadow:0 0 22px rgba(31,122,77,.6)}
-#ai-agent-btn:hover{transform:scale(1.08)}
-#ai-agent-panel{position:fixed;bottom:86px;left:22px;z-index:1001;width:min(360px,calc(100vw - 44px));max-height:70vh;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-#ai-agent-panel.open{display:flex}
-#ai-agent-panel .ai-head{padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
-#ai-agent-panel .ai-body{padding:12px 14px;overflow-y:auto;font-size:13px;flex:1}
-#ai-agent-panel .ai-body .msg{margin-bottom:10px;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
-#ai-agent-panel .ai-body .msg.user{background:rgba(31,122,77,.15);border-color:var(--green)}
-#ai-agent-panel .ai-foot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
-#ai-agent-panel input{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;font-size:13px}
-#ai-agent-panel button{background:var(--gold);color:#0A0F0C;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700}
+/* ВЕРТИКАЛЬНАЯ ПРАВАЯ ЛЕНТА */
+#dgr-right-ticker{
+  position:fixed;right:0;top:0;height:100vh;width:44px;z-index:950;
+  overflow:hidden;background:linear-gradient(180deg,#0B120E,#111A14,#0B120E);
+  border-left:1px solid var(--line);
+  display:flex;align-items:flex-start;
+}
+html[data-theme="light"] #dgr-right-ticker{background:linear-gradient(180deg,#E8F0E8,#F7FBF8,#E8F0E8)}
+#dgr-right-ticker .rt-track{
+  display:block;white-space:nowrap;animation:rticker 40s linear infinite;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);
+  writing-mode:vertical-rl;text-orientation:mixed;padding:10px 0;
+}
+#dgr-right-ticker .rt-item{margin:14px 0;display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+#dgr-right-ticker .rt-item b{color:var(--gold);letter-spacing:.5px}
+#dgr-right-ticker .rt-item em{font-style:normal}
+#dgr-right-ticker .rt-item em.up{color:var(--green)}
+#dgr-right-ticker .rt-item em.down{color:var(--red)}
+#dgr-right-ticker .rt-item em.flat{color:var(--muted)}
+@keyframes rticker{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
 
+@media(max-width:900px){
+  #dgr-right-ticker{display:none}
+}
 @media(max-width:600px){
   #dgr-counters{grid-template-columns:repeat(2,1fr);padding:10px}
   #dgr-counters .dgr-counter .val{font-size:17px}
