@@ -1,12 +1,8 @@
 window.DGR_TOKENS = [
   {
-    ticker:'$ALEX',
-    name:'Alexandrite Ural',
-    gem:'Alexandrite',
-    origin:'Ural Mountains, Russia',
-    status:'Depleted / Discontinued',
-    supply:'1000T',
-    decimals:9,
+    ticker:'$ALEX', name:'Alexandrite Ural', gem:'Alexandrite',
+    origin:'Ural Mountains, Russia', status:'Depleted / Discontinued',
+    supply:'1000T', decimals:9,
     solana:'GQeQwtocmNJApS5txvZffBoGHJRuLEDtH214crT6nS8X',
     pools:[
       {name:'ALEX/USDT', url:'https://www.geckoterminal.com/solana/pools/8kXn4hdhsyQBXFU4nXZqVkXYoKWp1UyV5XaRZP7hpZct'},
